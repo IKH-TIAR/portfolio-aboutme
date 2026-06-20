@@ -1,0 +1,6 @@
+{
+  "name": "Ikhtiar Hossen - AI Engineer Portfolio",
+  "description": "Professional, minimalist portfolio website for Ikhtiar Hossen, an AI Engineer specializing in intelligent automation, agentic workflows, and RAG pipelines. Features an interactive resume chatbot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
