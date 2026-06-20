@@ -16,11 +16,21 @@ export default function AiChatbot() {
   const [isTyping, setIsTyping] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const listEndRef = useRef<HTMLDivElement>(null);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const isFirstMount = useRef(true);
 
   // Auto scroll to bottom of messages
-  const scrollToBottom = () => {
-    listEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTo({
+        top: chatContainerRef.current.scrollHeight,
+        behavior
+      });
+    }
   };
 
   useEffect(() => {
@@ -168,7 +178,7 @@ export default function AiChatbot() {
           </div>
 
           {/* Messages Display Board */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar bg-gray-50/30">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar bg-gray-50/30">
             <AnimatePresence initial={false}>
               {messages.map((msg) => {
                 const isModel = msg.role === "model";
@@ -242,7 +252,6 @@ export default function AiChatbot() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <div ref={listEndRef} />
           </div>
 
           {/* Preset Suggested Questions list */}
